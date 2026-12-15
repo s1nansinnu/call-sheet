@@ -10,7 +10,7 @@ Producers enter the shoot day, scenes, and cast (or paste a plain-text scene lis
 - **Shoot day**: production title, date, location (with one-tap Google Maps link), and general call time.
 - **Scenes & cast**: add, edit, or delete rows with native mobile date/time pickers.
 - **Chronological call sheet**: cast calls and shooting schedule are automatically sorted in time order (`TBC` items last, ties preserve entry order).
-- **Read-only share link (`#s=...`)**: packs and deflate-compresses (`CompressionStream`) the entire sheet into the URL hash — zero backend, zero sign-in, opens in read-only mode on any phone, with a **Make an editable copy** option.
+- **Read-only share link (`#s=...`)**: packs and deflate-compresses (`CompressionStream`) the entire sheet into the URL hash — zero backend, zero sign-in, strictly view-only on recipients' phones while only the creator's browser keeps the editable draft.
 - **Smart paste**: paste free-form plain text (scenes, cast, date, location, general call) to preview and add/replace rows.
 - **Print-ready**: `@media print` stylesheet hides controls and formats cleanly on paper/PDF.
 - **Zero dependencies & zero build step**: runs straight from `index.html`; tests use Node's built-in `node:test`.

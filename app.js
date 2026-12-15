@@ -349,6 +349,7 @@
     var hash = window.location.hash || '';
     if (hash.indexOf('#s=') !== 0) {
       sharedSheet = null;
+      renderEditor();
       setTab(activeTab);
       return Promise.resolve();
     }
@@ -356,6 +357,7 @@
     return L.decodeSheet(code).then(function (decoded) {
       if (!decoded) {
         sharedSheet = null;
+        renderEditor();
         setTab('edit');
         window.alert('This call sheet link appears to be incomplete or corrupted.');
         return;
@@ -536,20 +538,11 @@
       window.print();
     });
 
-    // Editable copy from a shared read-only link
-    $('copy-to-mine').addEventListener('click', function () {
-      if (!sharedSheet) return;
-      localSheet = L.sanitizeSheet(sharedSheet) || L.emptySheet();
-      sharedSheet = null;
-      persist();
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      renderEditor();
-      setTab('edit');
-    });
-
     window.addEventListener('hashchange', checkUrlHash);
 
-    renderEditor();
+    if ((window.location.hash || '').indexOf('#s=') !== 0) {
+      renderEditor();
+    }
     checkUrlHash();
   }
 
