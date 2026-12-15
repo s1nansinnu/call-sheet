@@ -1,0 +1,10 @@
+{
+  "name": "call-sheet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A tiny call sheet for film shoots. Plain HTML/CSS/JS, no build step.",
+  "scripts": {
+    "test": "node --test tests/lib.test.js",
+    "start": "node server.js"
+  }
+}

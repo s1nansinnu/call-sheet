@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="A tiny call sheet: where to be and when." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+    <title>Call Sheet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <h1>🎬 Call Sheet</h1>
+      <nav class="tabs" id="tabs">
+        <button type="button" data-tab="edit" class="active">Edit</button>
+        <button type="button" data-tab="sheet">Preview</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ EDITOR ============ -->
+      <section id="view-edit">
+        <div class="card">
+          <h2>Shoot day</h2>
+          <div class="grid">
+            <label class="span-2">Production <span class="opt">(optional)</span>
+              <input id="f-title" type="text" placeholder="e.g. The Last Ferry" maxlength="120" />
+            </label>
+            <label>Date
+              <input id="f-date" type="date" />
+            </label>
+            <label>General call
+              <input id="f-generalCall" type="time" />
+            </label>
+            <label class="span-2">Location
+              <input id="f-location" type="text" placeholder="Address or place name" maxlength="300" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Scenes</h2>
+          <div id="scene-list" class="rows-edit"></div>
+          <button type="button" id="add-scene" class="ghost">+ Add scene</button>
+        </div>
+
+        <div class="card">
+          <h2>Cast</h2>
+          <div id="cast-list" class="rows-edit"></div>
+          <button type="button" id="add-cast" class="ghost">+ Add cast</button>
+        </div>
+
+        <details class="card" id="smart-paste">
+          <summary>✨ Smart paste: fill the sheet from plain text</summary>
+          <p class="hint">One item per line. For example:</p>
+          <pre class="example">Date: 2026-12-20
+Location: Fort Kochi Jetty
+General call 6:30am
+Sc 12 - INT. TEA STALL - Leo and Maria argue - 08:00
+14A EXT. JETTY sunset 5:15pm
+Cast: Ana Lopez as Maria 6:45am
+Arjun Menon (Leo) 7:00</pre>
+          <textarea id="paste-text" rows="7" placeholder="Paste your scene list / cast list here…"></textarea>
+          <button type="button" id="paste-parse">Read text</button>
+          <div id="paste-preview" class="preview" hidden></div>
+        </details>
+
+        <div class="card actions">
+          <button type="button" id="generate-link" class="primary">🔗 Generate share link</button>
+          <div class="secondary-actions">
+            <button type="button" id="load-sample" class="ghost">Load sample</button>
+            <button type="button" id="clear-sheet" class="ghost danger">Clear all</button>
+          </div>
+          <p class="hint" id="save-status">Saved in this browser automatically.</p>
+        </div>
+      </section>
+
+      <!-- ============ SHEET (preview / shared read-only) ============ -->
+      <section id="view-sheet" hidden>
+        <div id="shared-banner" class="banner no-print" hidden>
+          <span>👀 Read-only call sheet</span>
+          <button type="button" id="copy-to-mine" class="ghost small">Make an editable copy</button>
+        </div>
+
+        <div id="share-box" class="share-box no-print" hidden>
+          <label for="share-url">Share this link. Anyone who opens it sees this sheet (read-only):</label>
+          <div class="share-row">
+            <input id="share-url" type="text" readonly />
+            <button type="button" id="copy-url">Copy</button>
+          </div>
+          <div class="share-row">
+            <button type="button" id="native-share" hidden>Share…</button>
+            <a id="open-url" class="button ghost" target="_blank" rel="noopener">Open link</a>
+            <a id="whatsapp-url" class="button ghost" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <p class="hint" id="share-msg"></p>
+        </div>
+
+        <div class="sheet-actions no-print">
+          <button type="button" id="share-btn">🔗 Share</button>
+          <button type="button" id="print-btn" class="ghost">🖨️ Print</button>
+        </div>
+
+        <article id="sheet" class="sheet"></article>
+      </section>
+    </main>
+
+    <footer class="no-print">Saved only in your browser · no sign-in · share links contain the whole sheet</footer>
+
+    <script src="lib.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
